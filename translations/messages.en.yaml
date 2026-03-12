@@ -1,0 +1,12 @@
+games:
+  list:
+    title: "Jeux game"
+  top:
+    title: "Top"
+  trending:
+    title: "Trending"
+
+common:
+  platform: "Platform"
+  price: "Price"
+  rating: "Rating"

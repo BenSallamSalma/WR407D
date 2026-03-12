@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'games.top.title'|trans }}{% endblock %}
+
+{% block body %}
+    <link rel="stylesheet" href="{{ asset('styles/jeux.css') }}">
+
+    <h1>{{ 'games.list.title'|trans }}</h1>
+
+    <h2>{{ 'games.top.title'|trans }}</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>{{ 'games.list.title'|trans }}</th>
+                <th>{{ 'common.platform'|trans }}</th>
+                <th>{{ 'common.price'|trans }}</th>
+                <th>{{ 'common.rating'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for jeu in top %}
+                <tr class="{% if jeu.note > 16 %}highlight{% endif %}">
+                    <td>{{ jeu.nom }}</td>
+                    <td>{{ jeu.plateforme }}</td>
+                    <td>{{ jeu.prix }} €</td>
+                    <td>{{ jeu.note|score(jeu.nbAvis, 'stars') }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">Aucun jeu</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>{{ 'games.trending.title'|trans }}</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>{{ 'games.list.title'|trans }}</th>
+                <th>{{ 'common.platform'|trans }}</th>
+                <th>{{ 'common.price'|trans }}</th>
+                <th>{{ 'common.rating'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for jeu in tendances %}
+                <tr class="{% if jeu.note > 16 %}highlight{% endif %}">
+                    <td>{{ jeu.nom }}</td>
+                    <td>{{ jeu.plateforme }}</td>
+                    <td>{{ jeu.prix }} €</td>
+                    <td>{{ jeu.note|score(jeu.nbAvis, 'stars') }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">Aucun jeu tendance</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
